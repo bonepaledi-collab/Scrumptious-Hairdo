@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookings | Amara Hair Studio</title>
+  <meta name="description" content="Professional hairstylist in Gaborone: braids, weaves, styling. Salon visits and home calls.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg site-nav sticky-top">
+  <div class="container">
+    <a class="brand" href="index.html">Amara Hair Studio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="pricelist.html">Price list</a></li><li class="nav-item"><a class="nav-link active" href="bookings.html" aria-current="page">Bookings</a></li><li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+      <li class="nav-item ms-lg-3"><a class="btn btn-rose btn-sm" href="bookings.html">Book now</a></li></ul>
+    </div>
+  </div>
+</nav>
+<header class="page-head"><div class="container"><h1>Book an appointment</h1><p>Choose your service, date and time. I'll confirm by phone or WhatsApp.</p></div></header>
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center"><div class="col-lg-8">
+      <div id="bookingAlert" class="alert alert-success d-none" role="status"></div>
+      <form id="bookingForm" class="form-card" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="name" class="form-label">Full name</label>
+            <input type="text" id="name" class="form-control" required>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="phone" class="form-label">Phone / WhatsApp</label>
+            <input type="tel" id="phone" class="form-control" pattern="[0-9+\s]{7,15}" required>
+            <div class="invalid-feedback">Please enter a valid phone number.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="style" class="form-label">Hairstyle</label>
+            <select id="style" class="form-select" required>
+              <option value="">Choose a style</option>
+              <option>Knotless braids</option><option>Box braids</option><option>Cornrows</option>
+              <option>Fulani braids</option><option>Sew-in weave</option><option>Wig install</option>
+              <option>Silk press</option><option>Twist out</option><option>Bridal updo</option>
+            </select>
+            <div class="invalid-feedback">Please choose a hairstyle.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="service" class="form-label">Service type</label>
+            <select id="service" class="form-select" required>
+              <option value="">Choose one</option>
+              <option>Fix only (I bring my hair)</option>
+              <option>Fix &amp; supply (you supply the hair)</option>
+            </select>
+            <div class="invalid-feedback">Please choose a service type.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="date" class="form-label">Date</label>
+            <input type="date" id="date" class="form-control" required>
+            <div class="invalid-feedback">Please pick a date from today onwards.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label d-block">Where?</label>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="location" id="locSalon" value="Salon" checked><label class="form-check-label" for="locSalon">At the salon</label></div>
+            <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="location" id="locHome" value="Home call"><label class="form-check-label" for="locHome">Home call</label></div>
+          </div>
+          <div class="col-12" id="homeFields">
+            <label for="address" class="form-label">Home address</label>
+            <input type="text" id="address" class="form-control" placeholder="Street, area, landmark">
+            <div class="invalid-feedback">Please enter your address for the home call.</div>
+          </div>
+          <div class="col-12">
+            <span class="form-label d-block">Time</span>
+            <div class="slot-grid" id="slots" role="radiogroup" aria-label="Available times"></div>
+            <div class="text-danger small d-none" id="timeError">Please choose a time.</div>
+          </div>
+          <div class="col-12">
+            <label for="notes" class="form-label">Notes (optional)</label>
+            <textarea id="notes" class="form-control" rows="3" placeholder="Hair length, colour, anything I should know"></textarea>
+          </div>
+          <div class="col-12"><button type="submit" class="btn btn-rose">Request booking</button></div>
+        </div>
+      </form>
+
+      <div id="myBookings" class="mt-5 d-none">
+        <h2 class="h4">Your requests on this device</h2>
+        <ul class="list-group" id="bookingList"></ul>
+        <button class="btn btn-link px-0 mt-2" id="clearBookings" type="button">Clear list</button>
+      </div>
+    </div></div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5"><h3>Amara Hair Studio</h3><p>Braids, weaves, styling and treatments. Salon visits and home calls.</p></div>
+      <div class="col-md-3"><h3>Hours</h3><p class="mb-0">Mon–Sat: 08:00 – 18:00<br>Sunday: Home calls by request</p></div>
+      <div class="col-md-4"><h3>Contact</h3><p class="mb-0">Phone / WhatsApp: <a href="tel:+26771000000">+267 71 000 000</a><br>Email: <a href="mailto:hello@example.com">hello@example.com</a><br>Gaborone, Botswana</p></div>
+    </div>
+    <hr class="border-secondary mt-4">
+    <p class="small mb-0">&copy; <span id="year"></span> Amara Hair Studio. All rights reserved.</p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
