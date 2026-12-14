@@ -1,2 +1,2 @@
-# Scrumptious_Hairdo
+# Scrumptious-Hairdo
 When in doubt, change your hair.
