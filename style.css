@@ -1,11 +1,10 @@
-/* ===== Design tokens ===== */
+
 :root{
-  --ink:#231530;      /* deep aubergine, text + dark sections */
-  --plum:#4A2C5E;     /* primary */
-  --rose:#D9577F;     /* action colour */
+  --ink:#231530;      
+  --plum:#4A2C5E;    
+  --rose:#D9577F;     
   --rose-dark:#B83F66;
-  --gold:#C9A24B;     /* small accents */
-  --mist:#F6F1F8;     /* soft lilac background */
+  --gold:#C9A24B;    
   --white:#fff;
   --radius:14px;
 }
@@ -15,7 +14,6 @@ h1,h2,h3,.brand{font-family:'DM Serif Display',Georgia,serif;font-weight:400;let
 a{color:var(--plum)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
-/* ===== Navbar ===== */
 .site-nav{background:var(--ink)}
 .site-nav .brand{font-size:1.6rem;color:#fff;text-decoration:none}
 .site-nav .nav-link{color:#d8cce3;font-weight:600;padding:.5rem 1rem}
@@ -23,13 +21,11 @@ a{color:var(--plum)}
 .navbar-toggler{border-color:#8b78a0}
 .navbar-toggler-icon{filter:invert(1)}
 
-/* ===== Buttons ===== */
 .btn-rose{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700;padding:.7rem 1.6rem;border-radius:50px}
 .btn-rose:hover{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
 .btn-ghost{border:2px solid #fff;color:#fff;font-weight:700;padding:.65rem 1.6rem;border-radius:50px}
 .btn-ghost:hover{background:#fff;color:var(--ink)}
 
-/* ===== Hero ===== */
 .hero{background:linear-gradient(115deg,var(--ink) 55%,var(--plum));color:#fff;padding:5rem 0}
 .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.08}
 .hero p.lead{color:#e2d6ec;max-width:34rem}
@@ -37,7 +33,6 @@ a{color:var(--plum)}
 .page-head{background:var(--ink);color:#fff;padding:3.5rem 0}
 .page-head p{color:#d8cce3;margin:0}
 
-/* ===== Image tiles (show a gradient if the photo file is missing) ===== */
 .photo{position:relative;overflow:hidden;border-radius:var(--radius);
   background:linear-gradient(145deg,var(--plum),var(--rose));display:flex;align-items:flex-end}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -46,13 +41,11 @@ a{color:var(--plum)}
 .gallery .photo{aspect-ratio:3/4;transition:transform .25s}
 .gallery .photo:hover{transform:translateY(-4px)}
 
-/* ===== Sections ===== */
 .section{padding:4.5rem 0}
 .section-mist{background:var(--mist)}
 .section h2{font-size:clamp(1.9rem,4vw,2.7rem)}
 .about-list li{margin-bottom:.4rem}
 
-/* ===== Price cards ===== */
 .price-card{border:1px solid #e6dcee;border-radius:var(--radius);background:#fff;height:100%;overflow:hidden}
 .price-card header{padding:1.4rem 1.6rem;background:var(--plum);color:#fff}
 .price-card.supply header{background:var(--rose)}
@@ -63,7 +56,6 @@ a{color:var(--plum)}
 .price-row strong{white-space:nowrap}
 .note{background:var(--mist);border-left:4px solid var(--gold);padding:1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0}
 
-/* ===== Forms ===== */
 .form-card{background:#fff;border:1px solid #e6dcee;border-radius:var(--radius);padding:2rem}
 .form-label{font-weight:700}
 .form-control:focus,.form-select:focus{border-color:var(--rose);box-shadow:0 0 0 .2rem rgba(217,87,127,.2)}
@@ -75,7 +67,6 @@ a{color:var(--plum)}
 .slot-grid input:focus-visible + label{outline:3px solid var(--gold)}
 #homeFields{display:none}
 
-/* ===== Reviews ===== */
 .stars{color:var(--gold);letter-spacing:2px;font-size:1.15rem}
 .review{border:1px solid #e6dcee;border-radius:var(--radius);padding:1.4rem;background:#fff;height:100%}
 .review .who{font-weight:700}
@@ -86,7 +77,6 @@ a{color:var(--plum)}
 .star-input input:focus-visible + label{outline:3px solid var(--gold)}
 .avg{font-family:'DM Serif Display',serif;font-size:3.5rem;line-height:1}
 
-/* ===== Footer ===== */
 footer{background:var(--ink);color:#d8cce3;padding:3rem 0 1.5rem}
 footer a{color:#fff}
 footer h3{color:#fff;font-size:1.3rem}
